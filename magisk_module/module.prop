@@ -1,0 +1,6 @@
+id=hyperion-gesture-fix
+name=Hyperion Launcher Gesture Fix (HyperOS)
+version=1.0
+versionCode=1
+author=Narezany / Hyperion
+description=Помогает HyperOS разрешить жестовую навигацию для стороннего лаунчера Hyperion (com.narezany.hyperion). Установите APK Hyperion, затем этот модуль, перезагрузитесь.
