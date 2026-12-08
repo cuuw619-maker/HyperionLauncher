@@ -1,0 +1,43 @@
+==========================================
+  Hyperion Launcher - build APK
+==========================================
+
+[OK] Flutter: C:\Users\admin\develop\flutter\bin\flutter.bat
+Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 7ba05ddf9b (4 days ago) • 2026-12-04 15:16:04 -0800
+Engine • hash 30b324ad2b91dcbebcffcb12b29235730e06170e (revision 243fd89367) (6 days ago) • 2026-12-02 22:13:26.000Z
+Tools • Dart 3.14.2 • DevTools 2.61.0
+
+[OK] cargo found.
+
+[OK] ANDROID_NDK_HOME=C:\Android\ndk
+
+[1/4] Adding Rust Android targets...
+info: component rust-std for target aarch64-linux-android is up to date
+info: component rust-std for target armv7-linux-androideabi is up to date
+
+[2/4] Building Rust animations libhyperion_anim.so ...
+    Building arm64-v8a (aarch64-linux-android)
+    Finished `release` profile [optimized] target(s) in 0.11s
+    Building armeabi-v7a (armv7-linux-androideabi)
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Copying libraries to C:\Users\admin\Desktop\HyperionLauncher\android\app\src\main\jniLibs
+
+[3/4] flutter pub get...
+Resolving dependencies...
+Downloading packages...
+  flutter_lints 4.0.0 (6.0.0 available)
+  installed_apps 1.6.0 (2.2.1 available)
+  lints 4.0.0 (6.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  permission_handler 11.4.0 (13.1.1 available)
+  permission_handler_android 12.1.0 (14.2.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+7 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+[INFO] Android SDK not found. Installing command line tools automatically...
+
+[INFO] Installing Android SDK packages - this can take a while...
+The system cannot find the batch label specified - have_java
