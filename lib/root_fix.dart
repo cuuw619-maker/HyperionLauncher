@@ -76,12 +76,36 @@ class HyperOsGestureFix {
       'settings put secure navigation_mode 2',
     );
     await step(
-      'Enable gesture nav (global force_fsg)',
+      'Enable gesture nav (global)',
+      'settings put global navigation_mode 2',
+    );
+    await step(
+      'Enable gesture nav (system)',
+      'settings put system navigation_mode 2',
+    );
+    await step(
+      'Force FSG nav bar (global)',
       'settings put global force_fsg_nav_bar 1',
     );
     await step(
-      'Hide nav bar (global)',
-      'settings put global policy_control immersive.navigation=*',
+      'Force FSG nav bar (system)',
+      'settings put system force_fsg_nav_bar 1',
+    );
+    await step(
+      'Force FSG nav bar (secure)',
+      'settings put secure force_fsg_nav_bar 1',
+    );
+    await step(
+      'Hide gesture line (global)',
+      'settings put global hide_gesture_line 1',
+    );
+    await step(
+      'Disable nav bar policy control',
+      'settings put global policy_control null',
+    );
+    await step(
+      'Overscan reset',
+      'wm overscan 0,0,0,0',
     );
 
     // 3. HyperOS-specific: tell system which launcher owns the gesture recents.
