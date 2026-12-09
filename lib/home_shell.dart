@@ -7,6 +7,7 @@ import 'package:installed_apps/app_info.dart';
 import 'rust_bridge.dart';
 import 'app_drawer.dart';
 import 'settings_page.dart';
+import 'root_fix.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -132,6 +133,34 @@ class _HomeShellState extends State<HomeShell> with TickerProviderStateMixin, Wi
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsPage()));
   }
 
+  void _showHomeMenu() {
+    HapticFeedback.mediumImpact();
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1E2030),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(height: 14),
+            const Align(alignment: Alignment.centerLeft, child: Text('Hyperion', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600))),
+            const SizedBox(height: 10),
+            ListTile(leading: const Icon(Icons.tune, color: Colors.white70), title: const Text('Настройки лаунчера', style: TextStyle(color: Colors.white)),
+              onTap: () { Navigator.pop(ctx); _openSettings(); }),
+            ListTile(leading: const Icon(Icons.apps_rounded, color: Colors.white70), title: const Text('Все приложения', style: TextStyle(color: Colors.white)),
+              onTap: () { Navigator.pop(ctx); _openDrawer(); }),
+            ListTile(leading: const Icon(Icons.wallpaper, color: Colors.white70), title: const Text('Обои системы', style: TextStyle(color: Colors.white)),
+              onTap: () { Navigator.pop(ctx); InstalledApps.startApp('com.android.settings'); }),
+            ListTile(leading: const Icon(Icons.refresh, color: Colors.white70), title: const Text('Перезапустить SystemUI (root)', style: TextStyle(color: Colors.white)),
+              onTap: () async { Navigator.pop(ctx); await HyperosGestureFix.runSu('pkill -f com.android.systemui'); }),
+          ]),
+        ),
+      ),
+    );
+  }
+
   Future<void> _launchAppFrom(AppInfo app, Rect from) async {
     HapticFeedback.lightImpact();
     setState(() {
@@ -231,7 +260,7 @@ class _HomeShellState extends State<HomeShell> with TickerProviderStateMixin, Wi
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onVerticalDragEnd: (d) { if ((d.primaryVelocity ?? 0) < -250) _openDrawer(); },
-            onLongPress: _openSettings,
+            onLongPress: _showHomeMenu,
             child: SafeArea(
               child: Column(
                 children: [
