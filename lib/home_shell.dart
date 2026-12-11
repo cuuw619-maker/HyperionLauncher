@@ -154,7 +154,7 @@ class _HomeShellState extends State<HomeShell> with TickerProviderStateMixin, Wi
             ListTile(leading: const Icon(Icons.wallpaper, color: Colors.white70), title: const Text('Обои системы', style: TextStyle(color: Colors.white)),
               onTap: () { Navigator.pop(ctx); InstalledApps.startApp('com.android.settings'); }),
             ListTile(leading: const Icon(Icons.refresh, color: Colors.white70), title: const Text('Перезапустить SystemUI (root)', style: TextStyle(color: Colors.white)),
-              onTap: () async { Navigator.pop(ctx); await HyperosGestureFix.runSu('pkill -f com.android.systemui'); }),
+              onTap: () async { Navigator.pop(ctx); await HyperOsGestureFix.restartSystemUi(); }),
           ]),
         ),
       ),
