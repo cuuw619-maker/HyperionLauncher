@@ -45,6 +45,15 @@ class HyperOsGestureFix {
     return r.code == 0 && r.out.contains('uid=0');
   }
 
+  /// Restart SystemUI so it re-reads the navigation settings.
+  /// The screen may blink and hide for a couple of seconds.
+  static Future<bool> restartSystemUi() async {
+    final a = await _su('killall com.android.systemui');
+    if (a.code == 0) return true;
+    final b = await _su('pkill -f com.android.systemui');
+    return b.code == 0;
+  }
+
   /// Apply all known HyperOS gesture fixes. Returns a log of steps.
   static Future<List<String>> apply() async {
     final log = <String>[];
